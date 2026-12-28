@@ -13,7 +13,7 @@ function lens(el,id){
   const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('class','defs');svg.setAttribute('aria-hidden','true');document.body.append(svg);
   let last='';
   const draw=()=>{
-    const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h||last===w+'x'+h)return;last=w+'x'+h;
+    if(small()){el.style.backdropFilter='';last='';return}const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h||last===w+'x'+h)return;last=w+'x'+h;
     const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h),r=Math.min(w,h)/2,rim=r*.55;
     for(let j=0;j<h;j++)for(let i=0;i<w;i++){
       const px=i+.5,py=j+.5,dx=px-Math.max(r,Math.min(w-r,px)),dy=py-Math.max(r,Math.min(h-r,py)),d=Math.hypot(dx,dy)||1,depth=r-d;
@@ -46,8 +46,10 @@ let q=0;const track=()=>{q=0;
   const b=line.getBoundingClientRect(),p=Math.max(0,Math.min(1,(96*R()-b.top)/(b.height-innerHeight+60*R())));rail.style.setProperty('--p',p);stops.forEach((s,i)=>s.classList.toggle('y',p>=i/(stops.length-1)-.02))};
 const ask=()=>{q||(q=requestAnimationFrame(track))};addEventListener('scroll',ask,{passive:true});
 
-/* a card taller than the screen sticks only once its end has been read */
-const fit=()=>{const k=R(),gap=(small()?66:96)*k,foot=(small()?84:20)*k;slots.forEach(s=>s.style.top=Math.min(gap,innerHeight-s.offsetHeight-foot)+'px');ask()};
+/* phones: every card takes the height of the tallest, so they all stop at one line; if that cannot fit, they simply scroll.
+   Wide screens: a card taller than the screen sticks only once its end has been read */
+const fit=()=>{const k=R();if(small()){line.style.removeProperty('--ch');slots.forEach(s=>s.style.top='');const m=Math.ceil(Math.max(...slots.map(s=>s.offsetHeight)));line.style.setProperty('--ch',m+'px');line.classList.toggle('flat',m>innerHeight-(66+76)*k)}
+  else{line.classList.remove('flat');slots.forEach(s=>s.style.top=Math.min(96*k,innerHeight-s.offsetHeight-20*k)+'px')}ask()};
 fit();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw||fine){lw=innerWidth;fit()}});addEventListener('load',()=>{fit();motion&&ScrollTrigger.refresh()});document.fonts.ready.then(fit);track();
 
 /* tabs */
@@ -175,8 +177,9 @@ $$('main h2').forEach(h=>gsap.from(words(h),{yPercent:55,opacity:0,duration:.95,
 if(fine)$$('.btn.f,.btn.o,.ct a').forEach(b=>{const x=gsap.quickTo(b,'x',{duration:.5,ease:'power3'}),y=gsap.quickTo(b,'y',{duration:.5,ease:'power3'});b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.14);y((e.clientY-r.top-r.height/2)*.22)});b.addEventListener('pointerleave',()=>{x(0);y(0)})});
 
 /* stacking */
-slots.forEach((s,i)=>{const n=slots[i+1];if(n)gsap.fromTo($('.card',s),{scale:1,filter:'brightness(1)'},{scale:.93,filter:'brightness(.62)',ease:'none',scrollTrigger:{trigger:n,start:'top bottom',end:()=>'top '+(innerWidth>900?96:66)*R(),scrub:true,invalidateOnRefresh:true}});
-  if(i)gsap.from($$('.dev',s),{opacity:0,duration:.6,stagger:.09,scrollTrigger:{trigger:s,start:'top 65%'}});});
+gsap.matchMedia().add('(min-width:901px) and (min-height:521px)',()=>{const ds=[];slots.forEach((s,i)=>{const n=slots[i+1];if(!n)return;const c=$('.card',s),d=document.createElement('div');d.className='dim';c.append(d);ds.push(d);
+  gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:n,start:'top bottom',end:()=>'top '+96*R(),scrub:true,invalidateOnRefresh:true}}).fromTo(c,{scale:1},{scale:.93},0).fromTo(d,{opacity:0},{opacity:.4},0)});return()=>ds.forEach(d=>d.remove())});
+slots.forEach((s,i)=>{if(i)gsap.from($$('.dev',s),{opacity:0,duration:.6,stagger:.09,scrollTrigger:{trigger:s,start:'top 65%'}});});
 gsap.to('.sky svg',{yPercent:-9,rotation:7,ease:'none',scrollTrigger:{trigger:document.body,start:0,end:'max',scrub:1}});
 gsap.from('.frame',{scale:.86,ease:'none',scrollTrigger:{trigger:'#about',start:'top bottom',end:'top 25%',scrub:true}});
 

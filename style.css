@@ -201,3 +201,15 @@ html:not(.js) .pp{display:block;position:static;height:auto;margin:1.5rem auto}h
 @media(max-width:760px){.tanks{grid-template-columns:minmax(0,1fr)}.tank{min-height:20.625rem;padding:1.5rem 1.25rem 1.375rem;border-radius:2rem}.sup{padding:1.5rem 1.25rem;border-radius:2rem}.sup dl>div{grid-template-columns:minmax(0,1fr);gap:0.625rem;padding:1rem 0}.th{gap:0.875rem}.ti{width:3rem;height:3rem;border-radius:1rem}}
 .za{position:fixed;top:1.125rem;inset-inline-start:1.125rem;display:flex;gap:0.625rem}.za[hidden]{display:none}.za a{min-height:3rem;padding:0 1.25rem;border-radius:62.438rem;display:flex;align-items:center;gap:0.5rem;font-weight:600;text-decoration:none;white-space:nowrap}.za .dl{background:var(--yellow);color:var(--night)}@media(max-width:600px){.za{gap:0.375rem}.za a{padding:0 0.8125rem;font-size:.9rem}.za .ic{width:1.25rem;height:1.25rem}}
 @media(max-width:380px){.za{flex-direction:column;align-items:flex-start}.za a{min-height:2.75rem}}
+/* project cards on phones and tablets: compact, one shared height, stacked by the browser alone */
+.dim{position:absolute;inset:0;z-index:20;border-radius:inherit;background:#03102a;opacity:0;pointer-events:none}
+@media(max-width:900px) and (min-height:521px){
+ .slot{width:min(86vw,27.5rem);margin-inline:auto;margin-bottom:1.375rem}.js .slot{top:4.125rem}
+ .card{min-height:var(--ch,0);padding:0.875rem 1.125rem 1.125rem;border-radius:1.875rem;gap:0.625rem;grid-template-rows:minmax(clamp(9.375rem,25svh,15rem),1fr) auto;box-shadow:inset 0 0.0625rem rgba(255,255,255,.45),inset 0 0 0 0.0625rem rgba(255,255,255,.1),0 -0.5rem 1.375rem -0.875rem rgba(0,5,20,.7)}.scene{height:auto;min-height:0;align-self:stretch}.dev.web{width:min(calc(var(--w)*1cqw),calc((100cqh - 1.875rem)*1.25));transform:translate(-50%,-50%) translate(calc(var(--x)*1cqw),calc(var(--y)*.45cqh))}
+ .card h3{font-size:1.5rem;margin-bottom:0.125rem}.when{font-size:.86rem}.card p.d{font-size:.95rem;line-height:1.6}.key{margin-top:0.375rem;font-size:.88rem;line-height:1.55}
+ .cta{margin-top:0.75rem;gap:0.5rem;flex-wrap:nowrap}.cta .btn{min-height:2.75rem;padding:0.5rem 0.625rem;font-size:.92rem;line-height:1.3;white-space:normal;text-wrap:balance;min-width:0;display:flex;align-items:center;justify-content:center}
+ .cta .btn:first-child{flex:0 0 auto;padding-inline:1.125rem}
+ .js .flat .slot{position:static}
+}
+@media(min-width:600px) and (max-width:900px) and (min-height:521px){.slot{width:min(80vw,37.5rem)}.card{padding:1.25rem 1.625rem 1.5rem}}
+@media(max-width:900px) and (min-height:521px) and (max-height:680px){.key{display:none}.card{grid-template-rows:minmax(clamp(8.125rem,24svh,10.625rem),1fr) auto}.card h3{font-size:1.35rem}.card p.d{font-size:.9rem;line-height:1.5}}
