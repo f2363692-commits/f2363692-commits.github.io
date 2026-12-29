@@ -95,6 +95,8 @@ const h0=location.hash.match(/^#project-(\w+)$/);if(h0&&ids.includes(h0[1])){his
 /* app screen reels: arrows move most of a page and switch off at the ends */
 $$('#screens .app').forEach(a=>{const r=$('.reel',a),bs=$$('[data-mv]',a),d=root.dir==='rtl'?-1:1,on=()=>{const x=Math.abs(r.scrollLeft),m=r.scrollWidth-r.clientWidth;bs[0].disabled=x<4;bs[1].disabled=x>m-4;$('.mv',a).hidden=m<8};
   bs.forEach(b=>b.onclick=()=>r.scrollBy({left:d*b.dataset.mv*r.clientWidth*.8,behavior:calm?'auto':'smooth'}));r.addEventListener('scroll',on,{passive:true});new ResizeObserver(on).observe(r);on()});
+/* smaller projects: a few first, all on request */
+const few=$('.more.few');if(few)$('.all',few).onclick=()=>{few.classList.remove('few');$('.all',few).remove();const b=$('.flt button',few);b&&b.focus({preventScroll:true});motion&&ScrollTrigger.refresh()};
 /* filter the smaller projects */
 const flt=$('.flt'),items=$$('.more [data-c]');if(flt){const bs=$$('button',flt),on=()=>pin(flt,$('[aria-pressed=true]',flt));on();new ResizeObserver(on).observe(flt);
   bs.forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));on();stretch(flt);const f=b.dataset.f;
@@ -135,9 +137,9 @@ const dock=$('.dock ul');if(dock&&fine&&!calm){const as=$$('a',dock);dock.addEve
 /* one road through the page: it leaves the opening scene, hands its bus to the project rail, picks it up again and parks beside the last heading */
 const main=$('main'),NSV='http://www.w3.org/2000/svg',rt=document.createElementNS(NSV,'svg');rt.setAttribute('class','route');rt.setAttribute('aria-hidden','true');main.append(rt);
 let seg=[],rs=null;const lay=()=>{const m=main.getBoundingClientRect(),k=R(),W=m.width,q=s=>{const b=$(s).getBoundingClientRect();return{t:b.top-m.top,b:b.bottom-m.top,l:b.left-m.left,r:b.right-m.left,c:(b.left+b.right)/2-m.left}};
-  const w=q('#about .wrap'),gl=Math.max(9*k,w.l-34*k),gr=Math.min(W-9*k,w.r+34*k),st=rtl?gr:gl,en=rtl?gl:gr,ph=innerWidth<=900?(o=>({c:(o.l+o.r)/2,b:o.b+10*k}))(q('.do ul')):q('.phones'),ab=q('#about'),sc=q('#screens'),ln=q('.line'),mo=q('.more'),sk=q('#stack'),co=q('#contact h2'),big=innerWidth>900&&innerHeight>520,rx=big?(rtl?ln.r-29*k:ln.l+29*k):(ln.l+ln.r)/2;
-  const S=(x0,y0,x1,y1)=>`C${x0} ${(y0+y1)/2} ${x1} ${(y0+y1)/2} ${x1} ${y1}`,A=`M${ph.c} ${ph.b-8*k}${S(ph.c,ph.b-8*k,en,ab.t+90*k)}L${en} ${sc.b-10*k}${S(en,sc.b-10*k,st,sc.b+150*k)}${S(st,sc.b+150*k,rx,ln.t+4*k)}`,
-  B=`M${rx} ${ln.b-6*k}${S(rx,ln.b-6*k,en,mo.t+88*k)}L${en} ${sk.t-10*k}${S(en,sk.t-10*k,st,sk.t+92*k)}L${st} ${co.t+26*k}`;
+  const w=q('#about .wrap'),gl=Math.max(9*k,w.l-34*k),gr=Math.min(W-9*k,w.r+34*k),st=rtl?gr:gl,en=rtl?gl:gr,ph=innerWidth<=900?(o=>({c:(o.l+o.r)/2,b:o.b+10*k}))(q('.do ul')):q('.phones'),ab=q('#about'),sc=q('#screens'),ln=q('.line'),sk=q('#stack'),co=q('#contact h2'),big=innerWidth>900&&innerHeight>520,rx=big?(rtl?ln.r-29*k:ln.l+29*k):(ln.l+ln.r)/2;
+  const S=(x0,y0,x1,y1)=>`C${x0} ${(y0+y1)/2} ${x1} ${(y0+y1)/2} ${x1} ${y1}`,A=`M${ph.c} ${ph.b-8*k}${S(ph.c,ph.b-8*k,en,ab.t+90*k)}L${en} ${ab.b-40*k}${S(en,ab.b-40*k,st,ab.b+70*k)}${S(st,ab.b+70*k,rx,ln.t+4*k)}`,
+  B=`M${rx} ${ln.b-6*k}${S(rx,ln.b-6*k,en,sc.t+88*k)}L${en} ${sk.t-10*k}${S(en,sk.t-10*k,st,sk.t+92*k)}L${st} ${co.t+26*k}`;
   rt.setAttribute('viewBox',`0 0 ${W} ${m.height}`);rt.innerHTML=[A,B].map(d=>`<path class="bed" d="${d}"/><path class="go" d="${d}"/>`).join('')+`<circle class="ping" cx="${st}" cy="${co.t+26*k}" r="${8*k}"/><circle class="end" cx="${st}" cy="${co.t+26*k}" r="${8*k}"/><g class="mk"><g transform="scale(${(big?.95:.6)*k}) translate(-19 -19)"><rect width="38" height="38" rx="12" fill="#fcd116"/><g transform="translate(5 5) scale(.875)">${$('.bus svg').innerHTML}</g></g></g>`;
   seg=$$('.go',rt).map(p=>{const L=p.getTotalLength(),N=260,s=[];for(let i=0;i<=N;i++){const o=p.getPointAtLength(L*i/N);s.push([o.y,o.x])}p.style.strokeDasharray=L;return{p,L,N,s}});rs=null;go(1)};
 const go=f=>{if(!seg.length)return;const goal=innerHeight+scrollY>=root.scrollHeight-6?1e9:scrollY+innerHeight*.62-(main.getBoundingClientRect().top+scrollY);if(rs===null||calm)rs=goal;else rs+=(Math.min(goal,main.offsetHeight)-rs)*.13;if(!f&&Math.abs(goal-rs)<.3)return;
