@@ -248,3 +248,4 @@ html:not(.js) .pp{display:block;position:static;height:auto;margin:1.5rem auto}h
 /* the laptop beside the portrait (plain version; the 3D scene replaces it) */
 .js .phones .c{display:none}.lap{--w:calc(var(--h,40rem)*.56);position:absolute;z-index:3;right:0;bottom:calc(var(--h,40rem)*.02);width:var(--w)}.ls{padding:2.6%;margin:0 7%;border-radius:calc(var(--w)*.035) calc(var(--w)*.035) 0 0;background:#0b1429;box-shadow:0 0 0 1.5px #7f9fd6,0 1.5rem 3.125rem -0.75rem rgba(0,5,20,.8)}.ls canvas{display:block;width:100%;border-radius:calc(var(--w)*.012)}.lb{height:calc(var(--w)*.04);border-radius:0 0 calc(var(--w)*.03) calc(var(--w)*.03);background:linear-gradient(#c4d5f5,#5d79ad)}.g3 .lap{opacity:0!important;transition:opacity .5s .12s}
 .mo{display:none!important}
+/* two hero buttons: projects and the CV page (the PDF is on the CV page and in the contact section) */.act a[download]{display:none}@media(max-width:900px){.act .btn.f{grid-column:auto}}
