@@ -224,9 +224,19 @@ html:not(.js) .pp{display:block;position:static;height:auto;margin:1.5rem auto}h
 @media(max-width:900px){.tl{font-size:.82rem;padding:0.375rem 0.875rem;bottom:-0.875rem}.tank .ti{width:5.25rem;height:5.25rem}}
 /* every project keeps its own identity inside its card and its details page */
 .card[data-p=masarat],#p-masarat{--card:#fcd116!important;--ink:#0b1f44;--soft:rgba(11,31,68,.86)}
-.card[data-p=anwar],#p-anwar{--card:#dce8ff!important;--ink:#123a9c;--soft:rgba(20,40,92,.9)}
+.card[data-p=anwar],#p-anwar{--card:#dce8ff!important;--ink:#10318a;--soft:rgba(16,32,80,.94)}
 .card[data-p=daftari],#p-daftari{--card:#f5ecd9!important;--ink:#1a2547;--soft:rgba(26,37,71,.86)}
 .card[data-p=alharis],#p-alharis{--card:#07404b!important;--ink:#f7f1df;--soft:rgba(247,241,223,.86)}
 #p-daftari{--g1:rgba(255,255,255,.62);--g2:rgba(255,255,255,.22);--ge:rgba(255,255,255,.95)}#p-daftari .box:before{border-color:rgba(26,37,71,.07);box-shadow:inset 0 0 0 3px rgba(26,37,71,.08),0 0 0 3px rgba(255,255,255,.3)}
 /* the mark and the backdrop window follow the site colours */
 [fill="#ff7d66"]{fill:var(--accent)}[stroke="#ff7d66"]{stroke:var(--accent)}.bus [fill="#06211d"],.rb [fill="#06211d"],.mk [fill="#06211d"]{fill:var(--night)}.sky [fill="#7fe3c8"]{fill:#8fb4f5}.sky [fill="#ffc07a"]{fill:#8f8cf0}.sky [fill="#58b9d6"]{fill:#5b9bf2}.sky g{stroke:#8fb4f5}
+/* a calm blend of each project's own colours: the strong one sits behind the screens, the light one under the text */
+.card,.pp{--sx:88%;--tx:8%;--sy:100%}.pp{--sy:128%}[dir=rtl] .card,[dir=rtl] .pp{--sx:12%;--tx:92%}
+.card[data-p]{background:var(--mix),var(--card)}.pp .box{background:var(--mix),var(--card)}
+.card[data-p=masarat],#p-masarat{--mix:radial-gradient(34% 40% at var(--sx) var(--sy),rgba(24,48,100,.34),transparent 90%),radial-gradient(85% 105% at var(--sx) var(--sy),rgba(240,158,24,.85),rgba(246,178,40,.4) 50%,transparent 82%),radial-gradient(80% 110% at var(--tx) 0,rgba(255,246,205,.85),transparent 72%),linear-gradient(120deg,#fcd116,#ffdf62)}
+.card[data-p=anwar],#p-anwar{--mix:radial-gradient(85% 110% at var(--sx) var(--sy),rgba(52,106,224,.6),rgba(110,154,240,.28) 48%,transparent 80%),radial-gradient(50% 60% at var(--tx) 100%,rgba(255,205,110,.38),transparent 75%),linear-gradient(120deg,#eef4ff,#dce8ff)}
+.card[data-p=daftari],#p-daftari{--mix:radial-gradient(75% 105% at var(--sx) var(--sy),rgba(36,56,110,.72),rgba(80,100,146,.3) 48%,transparent 78%),radial-gradient(55% 65% at var(--tx) 100%,rgba(96,170,128,.3),transparent 75%),radial-gradient(60% 70% at 50% 0,rgba(224,184,104,.35),transparent 75%),linear-gradient(120deg,#faf3e4,#f5ecd9)}
+.card[data-p=alharis],#p-alharis{--mix:radial-gradient(80% 105% at var(--sx) var(--sy),rgba(230,204,146,.32),rgba(150,160,130,.12) 48%,transparent 78%),radial-gradient(70% 90% at var(--tx) 0,rgba(6,18,32,.6),transparent 78%),linear-gradient(120deg,#07404b,#0c5560)}
+@media(max-width:900px) and (min-height:521px){.card,[dir=rtl] .card{--sx:50%;--sy:8%}}
+#p-alharis .box:after{opacity:.35}
+#p-alharis .box:before{opacity:.45}
