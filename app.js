@@ -39,7 +39,7 @@ const stretch=box=>{if(!calm)$('.pill',box).animate([{scale:'1 1'},{scale:'1.14 
 /* phone: the bar shrinks to the current section while reading on, and opens again on the way back */
 let py=scrollY,cur='';const mini=()=>{const y=scrollY,d=y-py;if(Math.abs(d)<7)return;py=y;nav.classList.toggle('mini',small()&&d>0&&y>320&&innerHeight+y<root.scrollHeight-60)};
 nav.addEventListener('click',e=>{if(nav.classList.contains('mini')){e.preventDefault();e.stopPropagation();nav.classList.remove('mini')}},true);nav.addEventListener('focusin',e=>e.target.matches(':focus-visible')&&nav.classList.remove('mini'));
-let q=0;const track=()=>{q=0;
+let q=0;const track=()=>{q=0;root.classList.toggle('past',scrollY>innerHeight*.55);
   let on='home';for(const s of['screens','work','stack','contact'])if($('#'+s).getBoundingClientRect().top<innerHeight*.45)on=s==='screens'?'work':s;
   if(innerHeight+scrollY>=root.scrollHeight-4)on='contact';
   links.forEach(a=>{const o=a.hash==='#'+on;a.classList.toggle('on',o);o?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});if(cur!==on){cur&&stretch(nav);cur=on}place();mini();
