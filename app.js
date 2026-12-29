@@ -1,6 +1,7 @@
 (()=>{
 const here=document.currentScript.src;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
+/* motion always runs; ?motion=off is kept only for still pictures and checks */if(!/[?&]motion=off/.test(location.search))root.classList.remove('calm');const mo=$('.mo');mo&&mo.remove();
 const calm=root.classList.contains('calm'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches,motion=!calm&&window.gsap&&window.ScrollTrigger;
 root.classList.add('js');$('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--night').trim();
 const rtl=root.dir==='rtl',R=()=>parseFloat(getComputedStyle(root).fontSize)/16,small=()=>innerWidth<=900||innerHeight<=520;
@@ -129,7 +130,6 @@ const tis=$$('.ti[data-ic]');if(tis.length&&!root.classList.contains('lite')&&!(
 /* pointer: light follows the hand, cards tilt */
 if(fine&&!calm)$$('.card,.shine,.cert').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.setProperty('--rx',(.5-y)*9+'deg');c.style.setProperty('--ry',(x-.5)*12+'deg')};c.onpointerleave=()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
 
-if(!calm)$('.mo').setAttribute('aria-label',$('.mo').dataset.off);$('.mo').onclick=()=>{try{localStorage.setItem('motion',calm?'on':'off')}catch{}location.replace(location.pathname+(calm?'?motion=on':'?motion=off'))};
 /* copy, clock, store links for the visitor's phone */
 const toast=$('.toast');let tq;$$('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy)}catch{return}toast.textContent=toast.dataset.ok;toast.classList.add('on');clearTimeout(tq);tq=setTimeout(()=>toast.classList.remove('on'),1700)});
 if(!navigator.clipboard)$$('.cp').forEach(b=>b.hidden=true);
