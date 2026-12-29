@@ -2,7 +2,7 @@
 const here=document.currentScript.src;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
 const calm=root.classList.contains('calm'),fine=matchMedia('(hover:hover) and (pointer:fine)').matches,motion=!calm&&window.gsap&&window.ScrollTrigger;
-root.classList.add('js');
+root.classList.add('js');$('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--night').trim();
 const rtl=root.dir==='rtl',R=()=>parseFloat(getComputedStyle(root).fontSize)/16,small=()=>innerWidth<=900||innerHeight<=520;
 /* weak devices keep the look without live blur */
 if((navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=2)root.classList.add('lite');
@@ -105,7 +105,7 @@ const flt=$('.flt'),items=$$('.more [data-c]');if(flt){const bs=$$('button',flt)
 
 /* tanks: a row of springs is the surface; the pointer pushes it, a press splashes it */
 const tanks=$$('.tank').map((t,i)=>{const c=$('.liq',t),x=c.getContext('2d'),S={t,seen:false,fill:calm||!motion?1:0,drops:[]};let w,h,n,y,v,k;
-  const C=i%2?['#4fd3b0','#0f7560','#a5f0da']:['#ff9a86','#c9452f','#ffd0c5'];
+  const C=i%2?['#5b9bf2','#1f57b4','#8fbcff']:['#ffdf7e','#eeb02a','#fff1bd'];
   const size=()=>{const d=Math.min(2,devicePixelRatio||1);w=c.clientWidth;h=c.clientHeight;if(!w)return;k=R();c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);n=Math.max(12,Math.round(w/8));y=new Float32Array(n+1);v=new Float32Array(n+1);S.b=[...Array(7)].map(()=>({x:Math.random()*w,y:h*(.6+Math.random()*.4),r:(1+Math.random()*2.4)*k,s:.15+Math.random()*.35}));S.draw(0)};
   const curve=(top,ph,amp,T)=>{x.beginPath();x.moveTo(0,h);for(let j=0;j<=n;j++)x.lineTo(j/n*w,top+y[j]*amp+Math.sin(T*1.25+j*.24+ph)*2.6*k+Math.sin(T*.8-j*.13+ph)*2*k);x.lineTo(w,h);x.closePath()};
   S.push=(px,f,r=2)=>{if(!n)return;const j=Math.round(px/w*n);for(let q=-r*2;q<=r*2;q++)if(v[j+q]!==undefined)v[j+q]+=f*Math.exp(-(q*q)/(r*r))};
@@ -143,7 +143,7 @@ let seg=[],rs=null;const lay=()=>{const m=main.getBoundingClientRect(),k=R(),W=m
   const w=q('#about .wrap'),gl=Math.max(9*k,w.l-34*k),gr=Math.min(W-9*k,w.r+34*k),st=rtl?gr:gl,en=rtl?gl:gr,ph=innerWidth<=900?(o=>({c:(o.l+o.r)/2,b:o.b+10*k}))(q('.do ul')):q('.phones'),ab=q('#about'),sc=q('#screens'),ln=q('.line'),sk=q('#stack'),co=q('#contact h2'),big=innerWidth>900&&innerHeight>520,rx=big?(rtl?ln.r-29*k:ln.l+29*k):(ln.l+ln.r)/2;
   const S=(x0,y0,x1,y1)=>`C${x0} ${(y0+y1)/2} ${x1} ${(y0+y1)/2} ${x1} ${y1}`,A=`M${ph.c} ${ph.b-8*k}${S(ph.c,ph.b-8*k,en,ab.t+90*k)}L${en} ${ab.b-40*k}${S(en,ab.b-40*k,st,ab.b+70*k)}${S(st,ab.b+70*k,rx,ln.t+4*k)}`,
   B=`M${rx} ${ln.b-6*k}${S(rx,ln.b-6*k,en,sc.t+88*k)}L${en} ${sk.t-10*k}${S(en,sk.t-10*k,st,sk.t+92*k)}L${st} ${co.t+26*k}`;
-  rt.setAttribute('viewBox',`0 0 ${W} ${m.height}`);rt.innerHTML=[A,B].map(d=>`<path class="bed" d="${d}"/><path class="go" d="${d}"/>`).join('')+`<circle class="ping" cx="${st}" cy="${co.t+26*k}" r="${8*k}"/><circle class="end" cx="${st}" cy="${co.t+26*k}" r="${8*k}"/><g class="mk"><g transform="scale(${(big?.95:.6)*k}) translate(-19 -19)"><rect width="38" height="38" rx="12" fill="#ff7d66"/><g transform="translate(5 5) scale(.875)">${$('.bus svg').innerHTML}</g></g></g>`;
+  rt.setAttribute('viewBox',`0 0 ${W} ${m.height}`);rt.innerHTML=[A,B].map(d=>`<path class="bed" d="${d}"/><path class="go" d="${d}"/>`).join('')+`<circle class="ping" cx="${st}" cy="${co.t+26*k}" r="${8*k}"/><circle class="end" cx="${st}" cy="${co.t+26*k}" r="${8*k}"/><g class="mk"><g transform="scale(${(big?.95:.6)*k}) translate(-19 -19)"><rect width="38" height="38" rx="12" fill="#ffca3f"/><g transform="translate(5 5) scale(.875)">${$('.bus svg').innerHTML}</g></g></g>`;
   seg=$$('.go',rt).map(p=>{const L=p.getTotalLength(),N=260,s=[];for(let i=0;i<=N;i++){const o=p.getPointAtLength(L*i/N);s.push([o.y,o.x])}p.style.strokeDasharray=L;return{p,L,N,s}});rs=null;go(1)};
 const go=f=>{if(!seg.length)return;const goal=innerHeight+scrollY>=root.scrollHeight-6?1e9:scrollY+innerHeight*.62-(main.getBoundingClientRect().top+scrollY);if(rs===null||calm)rs=goal;else rs+=(Math.min(goal,main.offsetHeight)-rs)*.13;if(!f&&Math.abs(goal-rs)<.3)return;
   let mk=null;seg.forEach((g,n)=>{const s=g.s;let i=0,hi=g.N;while(i<hi){const c=(i+hi)>>1;s[c][0]<rs?i=c+1:hi=c}const e=i&&s[i][0]>=rs?i-1+(rs-s[i-1][0])/((s[i][0]-s[i-1][0])||1):rs>s[g.N][0]?g.N:0;g.p.style.strokeDashoffset=calm?0:g.L*(1-e/g.N);if(rs>=s[0][0]&&(n||rs<=s[g.N][0])){const a=s[Math.floor(e)],b=s[Math.min(g.N,Math.ceil(e))],u=e%1;mk=[a[1]+(b[1]-a[1])*u,a[0]+(b[0]-a[0])*u,n&&e>=g.N]}});
